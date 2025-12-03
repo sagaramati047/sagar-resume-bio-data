@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resume / Bio-data — Sagar D Amati</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f8f6f1;
+      --card:#ffffff;
+      --muted:#6b6b6b;
+      --accent:#2b8aef;
+      --accent-2:#ff7a59;
+      --glass: rgba(255,255,255,0.6);
+      --paper-shadow: 0 8px 30px rgba(43,138,239,0.08);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:20px; 
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:linear-gradient(180deg,var(--bg),#efeae3);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrapper{
+      max-width:1000px;
+      margin:10px auto;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:28px;
+    }
+
+    /* left column */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: var(--paper-shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .profile{
+      display:flex;align-items:center;gap:14px;margin-bottom:12px
+    }
+    .avatar{
+      width:84px;height:84px;border-radius:12px;flex:0 0 84px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;color:white;font-weight:700;font-size:28px;
+      box-shadow:0 6px 18px rgba(43,138,239,0.12);
+    }
+    h1{font-family:'Playfair Display', serif;margin:0;font-size:20px}
+    .muted{color:var(--muted);font-size:13px}
+
+    .contact{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+    .contact .line{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+
+    hr.div{border:none;border-top:1px dashed #eee;margin:16px 0}
+
+    .skill{
+      display:flex;flex-direction:column;gap:10px
+    }
+    .skill .item{display:flex;flex-direction:column;gap:4px}
+    .skill .bar{height:10px;background:#f1f1f1;border-radius:999px;overflow:hidden}
+    .skill .bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:999px}
+
+    .edu, .lang{display:flex;flex-direction:column;gap:12px}
+    .edu .row{font-size:13px}
+
+    /* right column */
+    .hero{
+      background:linear-gradient(180deg, rgba(43,138,239,0.06), rgba(255,122,89,0.03));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--paper-shadow);
+    }
+    .section{margin-bottom:16px}
+    .section h2{font-size:16px;margin:0 0 8px 0}
+    .summary{font-size:14px;color:#333;line-height:1.5}
+
+    .timeline{display:flex;flex-direction:column;gap:14px}
+    .job{display:grid;grid-template-columns:120px 1fr;gap:12px}
+    .job .period{font-size:13px;color:var(--muted)}
+    .job .meta{font-weight:600}
+    .bullets{margin-top:6px;font-size:14px;color:#444}
+
+    .tech{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.04);font-size:13px}
+
+    /* download/print button */
+    .actions{display:flex;gap:10px;margin-top:6px}
+    .btn{border:0;padding:10px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+    .btn.primary{background:var(--accent);color:white}
+    .btn.ghost{background:transparent;border:1px solid rgba(0,0,0,0.06)}
+
+    /* responsive */
+    @media (max-width:880px){
+      .wrapper{grid-template-columns:1fr}
+    }
+
+    /* print friendly */
+    @media print{
+      body{margin:0;background:white}
+      .wrapper{max-width:100%;gap:8px}
+      .actions{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <aside class="card">
+      <div class="profile">
+        <div class="avatar"><img src="sagar.jpeg" alt="Profile Photo" style="width:94px;height:110px;border-radius:15px;object-fit:cover;" /></div>
+        <div>
+          <h1 id="name">Sagar D Amati</h1>
+          <div class="muted" id="title">Student | Web Developer</div>
+          <div class="contact">
+            <div class="line">📍 <span id="location">Tumkuru, India</span></div>
+            <div class="line">✉️ <span id="email">sagaramati047@gmail.com</span></div>
+            <div class="line">📞 <span id="phone">+91 9535063138</span></div>
+            <div class="line">🌐 <a id="website" href="#">sagar.com</a></div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="div" />
+
+      <div class="section">
+        <h3 style="margin:0 0 10px 0">Skills</h3>
+        <div class="skill">
+          <div class="item"><div style="display:flex;justify-content:space-between;font-size:13px"><span>HTML / CSS</span><strong>75%</strong></div><div class="bar"><i style="width:90%"></i></div></div>
+          <div class="item"><div style="display:flex;justify-content:space-between;font-size:13px"><span>JavaScript / jQuery</span><strong>50%</strong></div><div class="bar"><i style="width:80%"></i></div></div>
+          <div class="item"><div style="display:flex;justify-content:space-between;font-size:13px"><span>PHP / MySQL</span><strong>70%</strong></div><div class="bar"><i style="width:70%"></i></div></div>
+        </div>
+      </div>
+
+      <hr class="div" />
+
+      <div class="section">
+        <h3 style="margin:0 0 10px 0">Education</h3>
+        <div class="edu">
+          <div class="row"><strong>Bachelor of Computer Science Engineering</strong><div class="muted"> — Akshaya Institute of Technology (2023 —2027)</div></div>
+          <div class="row"><strong>12th Standard</strong><div class="muted"> — Sai Niketan(2022— 2023)</div></div>
+        </div>
+      </div>
+
+      <hr class="div" />
+
+      <div class="section">
+        <h3 style="margin:0 0 10px 0">Languages</h3>
+        <div class="lang">
+          <div class="muted">English — Professional</div>
+          <div class="muted">Kannada — Native</div>
+          <div class="muted">Hindi — Conversational</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <main>
+      <div class="hero">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div>
+            <h2 style="margin:0">Professional Summary</h2>
+            <p class="summary" id="summary">Enthusiastic web developer and student keen on building clean, responsive websites. Strong fundamentals in HTML, CSS and JavaScript, with practical exposure to PHP and jQuery. Seeking to apply skills to real-world projects and internships.</p>
+          </div>
+          <div class="actions">
+            <button class="btn primary" onclick="window.print()">Print / Save PDF</button>
+            <button class="btn ghost" id="downloadBtn">Download HTML</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Experience / Projects</h2>
+          <div class="Real time Ambulance tracking">
+            <div class="password.html">
+              <div class="period">2023-2027</div>
+              <div>
+                <div class="meta">Online Registration Form (Course Project)</div>
+                <div class="bullets">Built a full working online registration form using HTML, CSS, JavaScript, jQuery and PHP that accepts inputs and displays formatted output on submission. Hosted on a cloud platform.</div>
+              </div>
+            </div>
+
+            <div class="job">
+              <div class="period">2027</div>
+              <div>
+                <div class="meta">Personal Portfolio</div>
+                <div class="bullets">Designed a responsive portfolio website showcasing projects and resume. Implemented contact form with client-side validation.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Technical</h2>
+          <div class="tech">
+            <div class="chip">HTML</div>
+            <div class="chip">CSS</div>
+            <div class="chip">JavaScript</div>
+            <div class="chip">PHP</div>
+            <div class="chip">MySQL</div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Achievements</h2>
+          <ul>
+            
+            <li>Completed online certification in Web Development.</li>
+          </ul>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Small script to enable 'Download HTML' functionality
+    document.getElementById('downloadBtn').addEventListener('click',function(){
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html],{type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'resume.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Replace avatar initials based on name
+    function setInitials(){
+      const name = document.getElementById('name').innerText.trim();
+      const initials = name.split(' ').slice(0,2).map(n=>n[0]||'').join('').toUpperCase();
+      document.getElementById('avatar').innerText = initials || 'YT';
+    }
+    setInitials();
+  </script>
+</body>
+</html>
